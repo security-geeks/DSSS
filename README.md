@@ -12,7 +12,7 @@ Sample runs
 
 ```
 $ python3 dsss.py -h
-Damn Small SQLi Scanner (DSSS) < 100 LoC (Lines of Code) #v0.3a
+Damn Small SQLi Scanner (DSSS) < 100 LoC (Lines of Code) #v0.4b
  by: Miroslav Stampar (@stamparm)
 
 Usage: dsss.py [options]
@@ -30,13 +30,13 @@ Options:
 
 ```
 $ python3 dsss.py -u "http://testphp.vulnweb.com/artists.php?artist=1"
-Damn Small SQLi Scanner (DSSS) < 100 LoC (Lines of Code) #v0.3a
+Damn Small SQLi Scanner (DSSS) < 100 LoC (Lines of Code) #v0.4b
  by: Miroslav Stampar (@stamparm)
 
 * scanning GET parameter 'artist'
- (i) GET parameter 'artist' could be error SQLi vulnerable (MySQL)
+ (i) GET parameter 'artist' appears to be error SQLi vulnerable (MySQL)
  (i) GET parameter 'artist' appears to be blind SQLi vulnerable (e.g.: 'http://t
-estphp.vulnweb.com/artists.php?artist=1%20AND%2061%3E60')
+estphp.vulnweb.com/artists.php?artist=1%20AND%2061%3D61')
 
 scan results: possible vulnerabilities found
 ```
@@ -45,3 +45,19 @@ Requirements
 ----
 
 [Python](http://www.python.org/download/) version **3.x** is required for running this program.
+
+Tests
+----
+
+The `tests` directory holds a stdlib-only regression suite. All targets are local: a
+bundled HTTP fixture serves pages built by a real `sqlite3` database whose queries are
+string interpolated, so the injections found there are genuine and no Internet access
+is needed:
+
+```
+$ python3 -m unittest discover -s tests -v
+```
+
+The same cases against a real MySQL are skipped unless [Docker](https://www.docker.com/)
+and the image are available, while `python3 tests/mutations.py` puts each pre-fix version
+of `dsss.py` back and checks that the suite notices.
